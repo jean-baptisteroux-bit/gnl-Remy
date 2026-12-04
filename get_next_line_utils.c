@@ -6,92 +6,68 @@
 /*   By: rphilipo <rphilipo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:38:36 by rphilipo          #+#    #+#             */
-/*   Updated: 2026/12/01 23:47:08 by rphilipo         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:06:26 by rphilipo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
 size_t	ft_strlen(const char *s)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
+	if (!s)
+		return (0);
 	while (s[i])
 		i++;
 	return (i);
 }
 
-size_t	ft_newstrlen(const char *s)
+char	*ft_strchr(const char *s, int c)
 {
-	int	i;
-
-	i = 0;
-	while (s[i] != '\n')
-		i++;
-	return (i);
+	if (!s)
+		return (NULL);
+	while (*s)
+	{
+		if (*s == (char) c)
+			return ((char *)s);
+		s++;
+	}
+	return (NULL);
 }
 
-char	*ft_strdup(const char *s)
+void	*ft_memcpy(void *dst, const void *src, size_t n)
 {
-	int		len;
-	int		i;
-	char	*str;
+	unsigned char		*d;
+	const unsigned char	*s;
 
-	i = 0;
-	len = ft_strlen((char *)s);
-	str = malloc (sizeof(char) * len);
-	while (s[i])
-	{
-		str[i] = s[i];
-		i++;
-	}
-	return (str);
-}
-
-char	*ft_newstrdup(const char *s)
-{
-	int		len;
-	int		i;
-	char	*str;
-
-	i = 0;
-	len = ft_newstrlen((char *)s);
-	str = malloc (sizeof(char) * (len + 1));
-	while (s[i] != '\n')
-	{
-		str[i] = s[i];
-		i++;
-	}
-	str[i] = '\0';
-	return (str);
+	if (!dst && !src)
+		return (NULL);
+	d = (unsigned char *)dst;
+	s = (const unsigned char *)src;
+	while (n--)
+		*d++ = *s++;
+	return (dst);
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	size_t	i;
-	size_t	j;
-	size_t	len;
+	size_t	len1;
+	size_t	len2;
 	char	*join;
 
-	i = 0;
-	j = 0;
-	len = ft_strlen(s1) + ft_strlen(s2) + 1;
-	join = malloc (sizeof(char) * len);
+	if (!s1)
+		s1 = "";
+	len1 = ft_strlen(s1);
+	len2 = ft_strlen(s2);
+	join = malloc(len1 + len2 + 1);
 	if (!join)
 		return (NULL);
-	while (i < ft_strlen(s1))
-	{
-		join[i] = s1[i];
-		i++;
-	}
-	while (s2[j] && s2[j] != '\n')
-	{
-		join[i] = s2[j];
-		i++;
-		j++;
-	}
-	join[i] = '\0';
+	if (s1)
+		ft_memcpy(join, s1, len1);
+	if (s2)
+		ft_memcpy(join + len1, s2, len2);
+	join[len1 + len2] = '\0';
 	return (join);
 }
