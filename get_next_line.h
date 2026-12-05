@@ -6,20 +6,19 @@
 /*   By: rphilipo <rphilipo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 20:54:27 by rphilipo          #+#    #+#             */
-/*   Updated: 2026/12/03 18:52:43 by rphilipo         ###   ########.fr       */
+/*   Updated: 2026/12/05 03:41:21 by rphilipo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-#ifndef BUFFER_SIZE
-# define BUFFER_SIZE 1024
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1024
 # endif
-
-#include <fcntl.h>
-#include <unistd.h>
-#include <stdlib.h>
+# include <fcntl.h>
+# include <unistd.h>
+# include <stdlib.h>
 
 char	*get_next_line(int fd);
 char	*ft_strchr(const char *s, int c);

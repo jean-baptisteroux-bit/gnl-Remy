@@ -6,7 +6,7 @@
 /*   By: rphilipo <rphilipo@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 20:06:22 by rphilipo          #+#    #+#             */
-/*   Updated: 2026/12/04 22:33:30 by rphilipo         ###   ########.fr       */
+/*   Updated: 2026/12/05 03:40:03 by rphilipo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,31 +75,28 @@ char	*read_to_memkeep(int fd, char *memkeep)
 	if (!buffer)
 		return (NULL);
 	res = 1;
-	while (res > 0)
+	while (res > 0 && !ft_strchr(memkeep, '\n'))
 	{
 		res = read(fd, buffer, BUFFER_SIZE);
 		if (res < 0)
-			break ;
+		{
+			free(buffer);
+			free(memkeep);
+			return (NULL);
+		}
 		buffer[res] = '\0';
 		tmp = memkeep;
 		memkeep = ft_strjoin(memkeep, buffer);
 		free(tmp);
-		if (ft_strchr(buffer, '\n'))
-			break ;
 	}
 	free(buffer);
-	if (res < 0)
-	{
-		free(memkeep);
-		return (NULL);
-	}
 	return (memkeep);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*memkeep;
-	char	*line;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
